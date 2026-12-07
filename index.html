@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tacit V1 — Definitive One-Page Technical Explainer &amp; Monograph</title>
+  <meta name="description" content="Single-page architectural monograph explaining Tacit V1: confidential Taproot assets on Bitcoin, signer-free SP1 zero-knowledge reflection, Ethereum's immutable ConfidentialPool, and the Tacit Chain ZK-rollup.">
+
+  <!-- Open Graph & Social Card Metadata (referencing poidh Base bounty #1578) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tacit V1 — Definitive One-Page Technical Explainer (poidh #1578)">
+  <meta property="og:description" content="Confidential assets on Bitcoin inside Taproot witness envelopes, reconciled with Ethereum's immutable ConfidentialPool and the Tacit Chain ZK-rollup by SP1 zero-knowledge proofs alone.">
+  <meta property="og:image" content="./og-1578.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Tacit V1 Architectural Monograph — poidh Base Bounty #1578">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tacit V1 — Definitive One-Page Technical Explainer (poidh #1578)">
+  <meta name="twitter:description" content="Taproot witness envelopes, secp256k1 Pedersen commitments, signer-free SP1 reflection, ConfidentialPool DeFi, and the Tacit Chain validity rollup.">
+  <meta name="twitter:image" content="./og-1578.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%2311110f'/%3E%3Ctext x='24' y='24' fill='%23f7931a' font-family='Georgia,serif' font-size='31' font-style='italic' font-weight='700' text-anchor='middle' dominant-baseline='central'%3Et%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to technical monograph</a>
+
+  <!-- Sticky Single-Page Index Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Tacit V1 Technical Monograph — Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#f7931a" opacity=".28" transform="translate(3 3)"/>
+          <circle cx="24" cy="24" r="21" fill="#11110f"/>
+          <text x="24" y="24" fill="#f7931a" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-style="italic" font-weight="700" text-anchor="middle" dominant-baseline="central">t</text>
+        </svg>
+        <span class="brand-title">Tacit</span>
+        <span class="brand-edition">V1 Monograph</span>
+      </a>
+
+      <nav class="section-nav" aria-label="Single-page sections">
+        <a href="#topology">Topology</a>
+        <a href="#architecture">Layers (§01–§04)</a>
+        <a href="#lifecycle">Lifecycle</a>
+        <a href="#assets">Assets</a>
+        <a href="#privacy-trust">Privacy &amp; Trust</a>
+        <a href="#contracts">Contracts</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="bounty-pill" href="https://poidh.xyz/base/bounty/1578" target="_blank" rel="noopener noreferrer">poidh #1578</a>
+        <a class="btn btn-primary btn-sm" href="https://tacit.finance" target="_blank" rel="noopener noreferrer">tacit.finance</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero + Interactive System Topology Plate -->
+    <section id="top" class="hero-section">
+      <div class="container">
+        <div class="monograph-meta-strip" role="list" aria-label="Production V1 protocol anchors">
+          <div class="meta-cell" role="listitem">
+            <span class="meta-key">Normative release</span>
+            <span class="meta-val">Protocol V1 (Live 2026-09-18)</span>
+          </div>
+          <div class="meta-cell" role="listitem">
+            <span class="meta-key">Ethereum mainnet anchor</span>
+            <span class="meta-val">Block 25,998,736 (CreateX CREATE3)</span>
+          </div>
+          <div class="meta-cell" role="listitem">
+            <span class="meta-key">Bitcoin reflection seed</span>
+            <span class="meta-val">Height 967,040 (24-conf finality)</span>
+          </div>
+          <div class="meta-cell" role="listitem">
+            <span class="meta-key">Cross-chain trust model</span>
+            <span class="meta-val">SP1 ZK proofs (0 multisigs / signers)</span>
+          </div>
+        </div>
+
+        <div class="hero-top-grid">
+          <div>
+            <h1 class="hero-headline">Confidential assets on Bitcoin, reconciled with Ethereum by proof alone.</h1>
+          </div>
+          <div class="hero-summary-col">
+            <p class="hero-lede">
+              Tacit issues and transfers value-hidden notes inside Bitcoin Taproot witness envelopes, extends those exact secp256k1 Pedersen commitments into an immutable SP1-verified DeFi pool on Ethereum with zero bridge signers, and settles private TAC payments on the Tacit Chain validity rollup.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#architecture">Explore architecture (§01–§04)</a>
+              <a class="btn btn-secondary" href="https://github.com/src-company/tacit/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Read SPEC.md</a>
+              <a class="btn btn-secondary" href="https://tacit.finance/tacit-v1" target="_blank" rel="noopener noreferrer">Whitepaper</a>
+              <a class="btn btn-secondary" href="https://tacit.finance/verify.html" target="_blank" rel="noopener noreferrer">Verify 21M TAC</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figure 1: Interactive V1 System Topology Diagram -->
+        <div id="topology" class="topology-plate">
+          <div class="plate-header">
+            <span class="plate-caption">Figure 1 — Tacit V1 Four-Zone Architecture &amp; Zero-Knowledge Reflection Map</span>
+            <span class="plate-hint">Select any subsystem below to inspect its cryptographic proof, state tree, and contract anchor</span>
+          </div>
+
+          <div class="topology-svg-wrap">
+            <svg class="topology-svg" viewBox="0 0 1160 356" role="region" aria-label="Interactive system architecture diagram showing Bitcoin L1 Taproot Envelopes, SP1 Zero-Knowledge Reflection, Ethereum ConfidentialPool, and Tacit Chain Rollup">
+              <defs>
+                <marker id="arr-btc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="svg-marker-btc"/>
+                </marker>
+                <marker id="arr-eth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="svg-marker-eth"/>
+                </marker>
+                <marker id="arr-zk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="svg-marker-zk"/>
+                </marker>
+              </defs>
+
+              <!-- Shared Cross-Chain Commitment Bar -->
+              <rect x="16" y="10" width="1128" height="34" rx="4" class="svg-note-banner"/>
+              <text x="580" y="31" text-anchor="middle" class="svg-note-banner-text">
+                SHARED NOTE COMMITMENT ON BOTH CHAINS:  C = v·H + r·G  (secp256k1)  |  NUMS H = SHA-256("tacit-generator-H-v1") → 02bd7bf4…5e56
+              </text>
+
+              <!-- ZONE 1: Bitcoin Metaprotocol -->
+              <g class="svg-zone" tabindex="0" role="button" data-zone="btc" data-active="true" aria-label="Inspect Layer 01: Bitcoin Metaprotocol and Secret Sats">
+                <rect x="16" y="58" width="256" height="284" rx="5" class="svg-zone-box"/>
+                <text x="30" y="81" class="svg-tag">01 · BITCOIN L1 (SPEC §2–§3)</text>
+                <text x="30" y="103" class="svg-title">Taproot Witness Envelopes</text>
+                <text x="30" y="122" class="svg-code">OP_FALSE OP_IF "TACIT" 0x01</text>
+
+                <rect x="30" y="136" width="228" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="40" y="153" class="svg-code">Pedersen + Bulletproofs+ (64-bit)</text>
+                <text x="40" y="169" class="svg-sub">BIP-340 Schnorr excess kernel</text>
+
+                <rect x="30" y="184" width="228" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="40" y="201" class="svg-code">T_CETCH · T_AXFER · BTC AMM</text>
+                <text x="40" y="217" class="svg-sub">Offline bids · Self-custody cBTC lock</text>
+
+                <rect x="30" y="232" width="228" height="42" rx="3" class="svg-pill-bg"/>
+                <text x="40" y="249" class="svg-code">Secret Sats Pool (0x6C / 0x6D)</text>
+                <text x="40" y="266" class="svg-sub">Halo2-KZG + BabyJubJub on-device</text>
+
+                <rect x="30" y="282" width="228" height="26" rx="3" class="svg-pill-bg"/>
+                <text x="40" y="299" class="svg-code">DAG validated from chain alone</text>
+
+                <text x="30" y="328" class="svg-tag">Zero Bitcoin consensus changes</text>
+              </g>
+
+              <!-- Arrows Zone 1 <-> Zone 2 -->
+              <path d="M 272 162 L 297 162" class="svg-arrow-btc" marker-end="url(#arr-btc)"/>
+              <path d="M 300 264 L 275 264" class="svg-arrow-eth" marker-end="url(#arr-eth)"/>
+
+              <!-- ZONE 2: Zero-Knowledge Reflection -->
+              <g class="svg-zone svg-zone-zk" tabindex="0" role="button" data-zone="reflection" data-active="false" aria-label="Inspect Layer 03: Zero-Knowledge Reflection Bridge">
+                <rect x="300" y="58" width="256" height="284" rx="5" class="svg-zone-box"/>
+                <text x="314" y="81" class="svg-tag">03 · ZK REFLECTION (SPEC §6)</text>
+                <text x="314" y="103" class="svg-title">Signer-Free State Bridge</text>
+                <text x="314" y="122" class="svg-code">0 multisigs · 0 federations</text>
+
+                <rect x="314" y="136" width="228" height="82" rx="3" class="svg-pill-bg"/>
+                <text x="324" y="154" class="svg-code">BTC → ETH (24 Confirmations)</text>
+                <text x="324" y="171" class="svg-sub">BitcoinLightRelay (full PoW)</text>
+                <text x="324" y="187" class="svg-sub">SP1 guest folds envelopes → IMTs</text>
+                <text x="324" y="205" class="svg-code">0x2B Burn + 0x39 Fast Lane</text>
+
+                <rect x="314" y="226" width="228" height="82" rx="3" class="svg-pill-bg"/>
+                <text x="324" y="244" class="svg-code">ETH → BTC (Recursive SP1)</text>
+                <text x="324" y="261" class="svg-sub">sp1-helios proves pool storage</text>
+                <text x="324" y="277" class="svg-sub">Verified inside BTC SP1 guest</text>
+                <text x="324" y="295" class="svg-code">0x65 CrossOut Mint · Calls</text>
+
+                <text x="314" y="328" class="svg-tag">Pinned reproducible SP1 ELFs</text>
+              </g>
+
+              <!-- Arrows Zone 2 <-> Zone 3 -->
+              <path d="M 556 162 L 581 162" class="svg-arrow-btc" marker-end="url(#arr-btc)"/>
+              <path d="M 584 264 L 559 264" class="svg-arrow-eth" marker-end="url(#arr-eth)"/>
+
+              <!-- ZONE 3: Ethereum ConfidentialPool -->
+              <g class="svg-zone svg-zone-eth" tabindex="0" role="button" data-zone="pool" data-active="false" aria-label="Inspect Layer 02: Ethereum ConfidentialPool and EVM Pool">
+                <rect x="584" y="58" width="274" height="284" rx="5" class="svg-zone-box"/>
+                <text x="598" y="81" class="svg-tag">02 · ETHEREUM L1 (SPEC §4–§5)</text>
+                <text x="598" y="103" class="svg-title">ConfidentialPool (Immutable)</text>
+                <text x="598" y="122" class="svg-code">0x000000000Ed1…ebFC · SP1 settle</text>
+
+                <rect x="598" y="136" width="246" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="608" y="153" class="svg-code">Depth-32 Keccak Note / CDP Trees</text>
+                <text x="608" y="169" class="svg-sub">≤256 ops per proof · Nullifier sets</text>
+
+                <rect x="598" y="184" width="246" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="608" y="201" class="svg-code">Shared AMM: Public + OP_SWAP</text>
+                <text x="608" y="217" class="svg-sub">TacitPublicAmm + OP_SWAP_BLIND</text>
+
+                <rect x="598" y="232" width="246" height="42" rx="3" class="svg-pill-bg"/>
+                <text x="608" y="249" class="svg-code">cBTC + cUSD CDP · wTAC Farms</text>
+                <text x="608" y="266" class="svg-sub">150% mint · Gasless TacitRelayer</text>
+
+                <rect x="598" y="282" width="246" height="26" rx="3" class="svg-pill-bg"/>
+                <text x="608" y="299" class="svg-code">+ TacitEvmPool (Groth16 ~340k gas)</text>
+
+                <text x="598" y="328" class="svg-tag">No proxy · No pause · No admin exit lock</text>
+              </g>
+
+              <!-- Arrows Zone 3 <-> Zone 4 (OP_HOP + L1 Settlement) -->
+              <path d="M 889 156 L 861 156" class="svg-arrow-zk" marker-end="url(#arr-zk)"/>
+              <path d="M 858 176 L 886 176" class="svg-arrow-zk" marker-end="url(#arr-zk)"/>
+              <path d="M 889 258 L 861 258" class="svg-arrow-eth" marker-end="url(#arr-eth)"/>
+
+              <!-- ZONE 4: Tacit Chain ZK-Rollup -->
+              <g class="svg-zone svg-zone-zk" tabindex="0" role="button" data-zone="rollup" data-active="false" aria-label="Inspect Layer 04: Tacit Chain ZK-Rollup">
+                <rect x="892" y="58" width="252" height="284" rx="5" class="svg-zone-box"/>
+                <text x="906" y="81" class="svg-tag">04 · ZK-ROLLUP (TACIT-BLOCKS)</text>
+                <text x="906" y="103" class="svg-title">The Tacit Chain</text>
+                <text x="906" y="122" class="svg-code">TacitBlocks 0x00000000000a…4e6c</text>
+
+                <rect x="906" y="136" width="224" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="916" y="153" class="svg-code">Client Halo2 + PQ Memos</text>
+                <text x="916" y="169" class="svg-sub">On-device spend + ML-KEM-768</text>
+
+                <rect x="906" y="184" width="224" height="40" rx="3" class="svg-pill-bg"/>
+                <text x="916" y="201" class="svg-code">SP1 Block → 1 Groth16 Proof</text>
+                <text x="916" y="217" class="svg-sub">Single RLC pairing + L1 calldata</text>
+
+                <rect x="906" y="232" width="224" height="42" rx="3" class="svg-pill-bg"/>
+                <text x="916" y="249" class="svg-code">Share Notes: (pool+V)/(shares+V)</text>
+                <text x="916" y="266" class="svg-sub">0.002 TAC / 0.1% fees stay in pool</text>
+
+                <rect x="906" y="282" width="224" height="26" rx="3" class="svg-pill-bg"/>
+                <text x="916" y="299" class="svg-code">1,000 TAC Seats + force() Queue</text>
+
+                <text x="906" y="328" class="svg-tag">OP_HOP ↔ Pool · Ownerless L2</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Dynamic Subsystem Readout -->
+          <div class="topology-inspector" aria-live="polite">
+            <div class="inspector-heading">
+              <span id="insp-kicker" class="inspector-kicker">ACTIVE SUBSYSTEM · 01</span>
+              <span id="insp-title" class="inspector-title">Bitcoin Metaprotocol &amp; Secret Sats (SPEC.md §2–§3)</span>
+            </div>
+            <p id="insp-detail" class="inspector-detail">
+              Commit/reveal P2TR script-path envelopes (0x01) hide values in secp256k1 Pedersen commitments (C = v·H + r·G) with 64-bit Bulletproofs+ and BIP-340 Schnorr excess kernels. Deterministic indexers validate state from Bitcoin data alone alongside native AMM pools, T_CBTC_LOCKs, and the Halo2/BabyJubJub Secret Sats shielded pool.
+            </p>
+            <div class="inspector-meta">
+              <span id="insp-anchor">Anchor: BTC #948,242 / #967,040</span>
+              <a id="insp-link" href="https://github.com/src-company/tacit/blob/main/SPEC.md#3-the-bitcoin-metaprotocol" target="_blank" rel="noopener noreferrer">Open SPEC.md §3</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §00: Why Tacit Exists (Whitepaper §1 Five-Property Comparison) -->
+    <section class="monograph-section monograph-section-alt" aria-labelledby="heading-context">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Section 00</span>
+            <span class="section-source-ref">Source: <a href="https://github.com/src-company/tacit/blob/main/whitepaper/WHITEPAPER.md#1-introduction" target="_blank" rel="noopener noreferrer">WHITEPAPER.md §1</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-context" class="section-title">Five properties prior Bitcoin asset layers traded away</h2>
+            <p class="section-intro">
+              Every earlier attempt to add tokens, privacy, or programmability to Bitcoin surrendered at least one foundational guarantee—reintroducing public balances, off-chain proof couriers, federations, or custodians.
+            </p>
+          </div>
+        </div>
+
+        <div class="comparison-wrap">
+          <table class="swiss-table">
+            <thead>
+              <tr>
+                <th scope="col">Architecture</th>
+                <th scope="col">1. Chain-derivable state</th>
+                <th scope="col">2. Hidden amounts</th>
+                <th scope="col">3. Signer-free bridge</th>
+                <th scope="col">4. Real BTC backing</th>
+                <th scope="col">5. Single-key recovery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ordinals &amp; Runes</strong></td>
+                <td><span class="tag-pass">Yes</span> (L1 witness/OP_RETURN)</td>
+                <td><span class="tag-tradeoff">No</span> — plaintext balances</td>
+                <td><span class="tag-tradeoff">No</span> — requires wrappers</td>
+                <td>N/A (tokens only)</td>
+                <td><span class="tag-pass">Yes</span></td>
+              </tr>
+              <tr>
+                <td><strong>RGB &amp; Taproot Assets</strong></td>
+                <td><span class="tag-tradeoff">No</span> — client-side DAGs</td>
+                <td>Partial (blinded UTXOs)</td>
+                <td><span class="tag-tradeoff">No</span> — channel/courier bound</td>
+                <td>Channel-bound</td>
+                <td><span class="tag-tradeoff">No</span> — lost stash = lost funds</td>
+              </tr>
+              <tr>
+                <td><strong>Liquid / Federations</strong></td>
+                <td>Sidechain ledger</td>
+                <td><span class="tag-pass">Yes</span> (Confidential Tx)</td>
+                <td><span class="tag-tradeoff">No</span> — federated multisig</td>
+                <td>Federated peg</td>
+                <td><span class="tag-pass">Yes</span></td>
+              </tr>
+              <tr>
+                <td><strong>Custodial Wrapped BTC &amp; L2s</strong></td>
+                <td>EVM / rollup state</td>
+                <td><span class="tag-tradeoff">No</span> — public accounts</td>
+                <td><span class="tag-tradeoff">No</span> — operator / threshold set</td>
+                <td>Custodian IOU</td>
+                <td><span class="tag-pass">Yes</span></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Tacit V1</strong></td>
+                <td><span class="tag-pass">Yes</span> — Taproot witness envelopes</td>
+                <td><span class="tag-pass">Yes</span> — Pedersen + BP+ + ZK pools</td>
+                <td><span class="tag-pass">Yes</span> — PoW + SP1 + sp1-helios</td>
+                <td><span class="tag-pass">1:1 lock</span> (1.5× wstETH until covenants)</td>
+                <td><span class="tag-pass">Yes</span> — ECDH + event memos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- §01–§04: Complete Normative V1 Technical Architecture -->
+    <section id="architecture" class="monograph-section" aria-labelledby="heading-layers">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Sections 01 — 04</span>
+            <span class="section-source-ref">Sources: <a href="https://github.com/src-company/tacit/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md §2–§6</a>, <a href="https://github.com/src-company/tacit/blob/main/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener noreferrer">TACIT-BLOCKS.md</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-layers" class="section-title">Three sovereign protocol layers, plus a dedicated payment rollup</h2>
+            <p class="section-intro">
+              Unlike custodial bridges, Tacit’s Bitcoin metaprotocol and Ethereum confidential pool are each complete, independently derivable ledgers sharing the same secp256k1 Pedersen note commitment. Zero-knowledge reflection reconciles them without a single signer.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-ledger">
+          <!-- Pillar 01: Bitcoin Metaprotocol -->
+          <article class="pillar-entry">
+            <div class="pillar-head">
+              <span class="pillar-id">§01 · BITCOIN L1 METAPROTOCOL</span>
+              <a class="pillar-spec-link" href="https://github.com/src-company/tacit/blob/main/SPEC.md#2-cryptographic-primitives" target="_blank" rel="noopener noreferrer">SPEC.md §2–§3</a>
+            </div>
+            <h3 class="pillar-title">Taproot witness envelopes, Pedersen notes &amp; Secret Sats</h3>
+            <p class="pillar-prose">
+              Every Bitcoin-side Tacit operation is a commit/reveal pair. The commit pays a P2TR output using BIP-341 NUMS internal key <code>50929b74…3ac0</code>; the reveal spends it as <code>vin[0]</code>, placing the versioned <code>0x01</code> payload in witness data ignored by Bitcoin nodes and deterministically validated over the ancestry DAG (<code>validateOutpoint</code>) by any indexer.
+            </p>
+            <div class="formula-strip" role="region" aria-label="Bitcoin envelope and commitment formulas">
+              <div>&lt;P&gt; OP_CHECKSIG OP_FALSE OP_IF "TACIT" 0x01 &lt;op‖body&gt; OP_ENDIF</div>
+              <div>C = v·H + r·G &nbsp;&nbsp;<span class="f-comment">// v ∈ [0, 2^64), H = SHA-256("tacit-generator-H-v1")</span></div>
+              <div>E = ΣC_out + burned·H − ΣC_in &nbsp;&nbsp;<span class="f-comment">// BIP-340 Schnorr kernel proves Δv = 0</span></div>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>Confidential conservation &amp; recovery:</strong> Aggregated <strong>Bulletproofs+</strong> (<code>tacit-bpp-v1</code>) bound outputs to 64-bit unsigned integers, while Mimblewimble-style Schnorr kernel signatures prove zero inflation. ECDH keystreams anchored to <code>vin[1]</code>’s outpoint allow recipients to recover every note from chain data and a single private key.</li>
+              <li><strong>Native Bitcoin DeFi:</strong> Supports fixed/managed issuance (<code>T_CETCH</code> <code>0x21</code>) and fair launches (<code>T_PETCH</code>/<code>T_PMINT</code>), single-tx atomic BTC swaps (<code>T_AXFER_BPP</code> <code>0x3C</code>), watchtower-filled buyer-offline bids (<code>T_PREAUTH_BID</code> <code>0x5B</code>/<code>0x5C</code> via <code>SIGHASH_SINGLE|ANYONECANPAY</code>), a live Bitcoin-native AMM (<code>tETH/TAC</code> founded 2026-09-25, plus <code>T_SWAP_BATCH</code> Groth16 uniform clearing) &amp; Q96 LP farms, and self-custody BTC locks (<code>T_CBTC_LOCK</code> <code>0x66</code>).</li>
+              <li><strong>Secret Sats shielded pool (<a href="https://github.com/src-company/tacit/blob/main/SPEC.md#310-bitcoin-native-shielded-pool-live-on-mainnet-experimental" target="_blank" rel="noopener noreferrer">§3.10</a>, experimental):</strong> Opcodes <code>0x6C</code> (<code>T_BTC_SHIELD</code>) and <code>0x6D</code> (<code>T_BTC_SPEND</code>) run a BabyJubJub + Poseidon depth-32 pool proved on-device with <strong>Halo2-KZG</strong> over pinned Hermez <code>pot18</code> (no new ceremony), bridged to secp256k1 notes via an 825-byte Camenisch–Stadler cross-curve sigma + BP+ boundary, with one-step buy-and-shield and exit-to-sats.</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 02: Ethereum ConfidentialPool -->
+          <article class="pillar-entry">
+            <div class="pillar-head">
+              <span class="pillar-id">§02 · ETHEREUM CONFIDENTIAL ZONE</span>
+              <a class="pillar-spec-link" href="https://github.com/src-company/tacit/blob/main/SPEC.md#4-the-confidential-pool-notes-and-state" target="_blank" rel="noopener noreferrer">SPEC.md §4–§5 · AMM.md</a>
+            </div>
+            <h3 class="pillar-title">Immutable ConfidentialPool, SP1 settlement &amp; shared AMM</h3>
+            <p class="pillar-prose">
+              <code>ConfidentialPool</code> (<a href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" target="_blank" rel="noopener noreferrer"><code>0x000000000Ed1…ebFC</code></a>, deployed via CreateX) has <strong>no proxy, no upgrade key, no pause switch, and no admin authority</strong> over notes, escrow, or exits. It maintains depth-32 keccak incremental Merkle trees of notes, locks, and CDPs whose historical roots never expire.
+            </p>
+            <div class="formula-strip" role="region" aria-label="ConfidentialPool leaf, nullifier, and settlement binding">
+              <div>leaf = keccak(asset ‖ Cx ‖ Cy ‖ keccak(nk ‖ "tacit-native-owner-v1"))</div>
+              <div>ν &nbsp;&nbsp;&nbsp;= keccak(nk ‖ leaf ‖ "tacit-native-nullifier-v1") &nbsp;<span class="f-comment">// unlinks spend</span></div>
+              <div>settle(publicValues, sp1Proof, memos) &nbsp;<span class="f-comment">// ≤256 ops vs PROGRAM_VKEY</span></div>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>One reserve, two doors (<a href="https://github.com/src-company/tacit/blob/main/docs/AMM.md" target="_blank" rel="noopener noreferrer"><code>docs/AMM.md</code></a>):</strong> Constant-product liquidity in <code>ConfidentialPool.pools(poolId)</code> is shared between synchronous plaintext trades on <code>TacitPublicAmm</code> (<a href="https://etherscan.io/address/0x00000000E36C7EC997CC59DCda9E03673B448119" target="_blank" rel="noopener noreferrer"><code>0x0000…8119</code></a>) and SP1-proved private <code>OP_SWAP</code> (uniform-price sandwich-resistant batches), <code>OP_SWAP_ROUTE</code> (≤4 hops), and Groth16 prover-blind <code>OP_SWAP_BLIND</code>.</li>
+              <li><strong>Private DeFi, CDPs &amp; gasless relays:</strong> Supports ETH/ERC-20 wraps, private transfers, peer-to-peer <code>OP_OTC</code>, offline <code>OP_BID</code>, ECDH stealth &amp; adaptor locks, minting <code>cUSD</code> (<a href="https://etherscan.io/address/0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564" target="_blank" rel="noopener noreferrer"><code>tacUSD</code></a>) against <code>cBTC</code> (<a href="https://etherscan.io/address/0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696" target="_blank" rel="noopener noreferrer"><code>tacBTC</code></a>) at 150% mint / 130% liquidation, <code>wTAC</code> LP farming, and gasless submission via <code>TacitRelayer</code> (<a href="https://etherscan.io/address/0x000000009C28617AC88B52Eae5EFaAcdD4aC34c3" target="_blank" rel="noopener noreferrer"><code>0x0000…4c3</code></a>) with the fee cryptographically bound inside the kernel (<code>f·H</code>).</li>
+              <li><strong>Companion <code>TacitEvmPool</code>:</strong> A standalone browser-proved 2-in/2-out Groth16 pool (<a href="https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9" target="_blank" rel="noopener noreferrer"><code>0x000000c2…BEE9</code></a>, ~340k gas, 176-contributor ceremony sealed at BTC block 968,840) runs private ETH &amp; ERC-20s at identical CREATE3 addresses across Ethereum, Base, Robinhood Chain, MegaETH, and Fraxtal.</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 03: Zero-Knowledge Reflection -->
+          <article class="pillar-entry">
+            <div class="pillar-head">
+              <span class="pillar-id">§03 · ZERO-KNOWLEDGE REFLECTION</span>
+              <a class="pillar-spec-link" href="https://github.com/src-company/tacit/blob/main/SPEC.md#6-reflection-and-the-bridge" target="_blank" rel="noopener noreferrer">SPEC.md §6</a>
+            </div>
+            <h3 class="pillar-title">Bidirectional light-client &amp; PoW state reconciliation</h3>
+            <p class="pillar-prose">
+              No multisig, federation, or attestor committee signs a Tacit bridge message. Because both chains represent notes with the identical secp256k1 Pedersen commitment, reproducible SP1 zkVM guests prove each chain’s consensus state directly to the other.
+            </p>
+            <div class="formula-strip" role="region" aria-label="Bidirectional reflection proof pipeline">
+              <div>BTC→ETH: BitcoinLightRelay (PoW) → SP1 Reflect Guest (24 confs) → IMTs</div>
+              <div>ETH→BTC: sp1-helios Sync Proof → Recursive BTC SP1 Guest → 0x65 Mint</div>
+              <div>CHAIN_BINDING = keccak(chainId ‖ poolAddress) &nbsp;<span class="f-comment">// replay-isolated</span></div>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>Bitcoin → Ethereum (two value paths):</strong> Permissionless <code>BitcoinLightRelay</code> (<a href="https://etherscan.io/address/0x20A6ddc2C6E620c6248B5A34E85996516FDd19D0" target="_blank" rel="noopener noreferrer"><code>0x20A6…19D0</code></a>) enforces full proof-of-work; the SP1 reflection guest re-hashes blocks and folds envelopes into indexed Merkle trees accepted 24 blocks deep. Value crosses via <strong>Bridge Burn</strong> (<code>0x2B</code> <code>bridgeBurnToPool</code> → <code>OP_BRIDGE_MINT</code>, paying only BTC) or the <strong>Fast Lane</strong> (<code>T_CXFER_BOUND</code> <code>0x39</code> spent directly on Ethereum via <code>auth_key</code> BIP-340 signature + non-membership proof, then retired on Bitcoin).</li>
+              <li><strong>Ethereum → Bitcoin (recursive SP1):</strong> An <code>sp1-helios</code> light-client guest proves finalized Ethereum storage slots (<code>crossOutCommitment</code>, consumed fast-lane sources, <code>EthCallOutbox</code>). The Bitcoin reflection guest verifies that proof recursively so <code>T_CROSSOUT_MINT</code> (<code>0x65</code>) re-mints crossed-out notes on Bitcoin.</li>
+              <li><strong>Value-free cross-chain calls:</strong> Bitcoin keys sign <code>T_BTC_CALL</code> (<code>0x68</code>) envelopes executed on Ethereum by <code>BtcCallExecutor</code> (<a href="https://etherscan.io/address/0x00000000Df8263Ac5810C53B31AaE20ee53C247f" target="_blank" rel="noopener noreferrer"><code>0x0000…247f</code></a>); Ethereum contracts post to <code>EthCallOutbox</code> (<a href="https://etherscan.io/address/0x00000000a26a6E291972666a9687741dBa11Af46" target="_blank" rel="noopener noreferrer"><code>0x0000…Af46</code></a>) delivered on Bitcoin as <code>T_ETH_CALL</code> (<code>0x69</code>).</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 04: Tacit Chain ZK-Rollup -->
+          <article class="pillar-entry">
+            <div class="pillar-head">
+              <span class="pillar-id">§04 · THE TACIT CHAIN ZK-ROLLUP</span>
+              <a class="pillar-spec-link" href="https://github.com/src-company/tacit/blob/main/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener noreferrer">docs/TACIT-BLOCKS.md</a>
+            </div>
+            <h3 class="pillar-title">Client-proved private TAC rollup with share-appreciating notes</h3>
+            <p class="pillar-prose">
+              A single-asset validity rollup for instant, ~1-cent private TAC payments settled on Ethereum via immutable, ownerless <code>TacitBlocks</code> (<a href="https://etherscan.io/address/0x00000000000a9147ffd8d41d152d730ca5f84e6c" target="_blank" rel="noopener noreferrer"><code>0x00000000000a…4e6c</code></a>) and <code>TacitSeats</code> (<a href="https://etherscan.io/address/0x00000000001f703eae70de3b528213e4802790fb" target="_blank" rel="noopener noreferrer"><code>0x00000000001f…90fb</code></a>).
+            </p>
+            <div class="formula-strip" role="region" aria-label="Tacit Chain share appreciation and memo structure">
+              <div>shareRate = (pool + V) / (shares + V) &nbsp;<span class="f-comment">// V = 10^8 units (1 virtual TAC)</span></div>
+              <div>memo (1,152 B) = ML-KEM-768(1088) ‖ secp256k1_eph(33) ‖ ct(8) ‖ tag(16) ‖ pad(7)</div>
+              <div>land(proof, words[19], lists) &nbsp;<span class="f-comment">// RLC single pairing → 1 Groth16 on L1</span></div>
+            </div>
+            <ul class="pillar-points">
+              <li><strong>Two-tier ZK + post-quantum memos:</strong> Users generate Halo2-KZG spend proofs (2-in/3-out over a depth-32 Poseidon tree) on their own device, sealing 1,152-byte hybrid <code>ML-KEM-768 + secp256k1</code> memos (with optional passkey <code>PQ ID</code> protection). Leaders verify all spends in one random-linear-combination pairing inside SP1 (<code>BLOCK_VKEY</code>) and settle 1 Groth16 proof + sorted lists on Ethereum.</li>
+              <li><strong>Monotonically rising share notes:</strong> Notes denominate pool shares. Every payment leaves ≥<code>0.002 TAC</code> and every exit/hop leaves <code>0.1%</code> (min <code>0.002 TAC</code>) inside the pool, passively raising every share’s TAC redemption value without rebasing or revealing balances.</li>
+              <li><strong>Open seats, forced queue &amp; pool hops:</strong> Anyone bonds <strong>1,000 TAC</strong> in <code>TacitSeats</code> to lead 50-block slots drawn from beacon <code>prevrandao</code>; an L1 <code>force()</code> queue (<code>FORCE_DELAY = 3,600s</code>, <code>WINDOW = 600s</code> fallback) prevents censorship. Users enter gaslessly via EIP-2612 <code>sweepWithPermit</code>, jump straight into <code>ConfidentialPool</code> via <code>OP_HOP</code>, swap atomically via <code>OP_LOCK</code>, or opt into future chains via <code>OP_MIGRATE</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- §05: Interactive End-to-End Note Lifecycle Stepper -->
+    <section id="lifecycle" class="monograph-section monograph-section-alt" aria-labelledby="heading-lifecycle">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Section 05</span>
+            <span class="section-source-ref">Sources: <a href="https://github.com/src-company/tacit/blob/main/whitepaper/WHITEPAPER.md#1-introduction" target="_blank" rel="noopener noreferrer">WHITEPAPER.md §1</a>, <a href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md#tac" target="_blank" rel="noopener noreferrer">DEPLOYMENTS.md</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-lifecycle" class="section-title">Lifecycle of a confidential note across Bitcoin, Ethereum &amp; Tacit Chain</h2>
+            <p class="section-intro">
+              Follow how a single value-hidden note moves from a Bitcoin Taproot output into Ethereum DeFi, onto the Tacit Chain payment rollup, and back to Bitcoin—with real settled mainnet transactions for each bridge leg.
+            </p>
+          </div>
+        </div>
+
+        <div class="stepper-shell">
+          <div class="stepper-tabs" role="tablist" aria-label="Confidential note lifecycle steps">
+            <button class="stepper-tab" role="tab" id="tab-step-1" aria-selected="true" aria-controls="panel-step-1" tabindex="0">
+              <span class="step-num">Step 01 · Bitcoin L1</span>
+              <span class="step-label">Etch or transfer in Taproot</span>
+            </button>
+            <button class="stepper-tab" role="tab" id="tab-step-2" aria-selected="false" aria-controls="panel-step-2" tabindex="-1">
+              <span class="step-num">Step 02 · BTC → ETH</span>
+              <span class="step-label">Reflect via Burn or Fast Lane</span>
+            </button>
+            <button class="stepper-tab" role="tab" id="tab-step-3" aria-selected="false" aria-controls="panel-step-3" tabindex="-1">
+              <span class="step-num">Step 03 · ConfidentialPool</span>
+              <span class="step-label">Private swap, CDP &amp; farm</span>
+            </button>
+            <button class="stepper-tab" role="tab" id="tab-step-4" aria-selected="false" aria-controls="panel-step-4" tabindex="-1">
+              <span class="step-num">Step 04 · Tacit Chain</span>
+              <span class="step-label">Hop &amp; pay in Halo2 blocks</span>
+            </button>
+            <button class="stepper-tab" role="tab" id="tab-step-5" aria-selected="false" aria-controls="panel-step-5" tabindex="-1">
+              <span class="step-num">Step 05 · ETH → BTC</span>
+              <span class="step-label">Recursive cross-out re-mint</span>
+            </button>
+          </div>
+
+          <div class="stepper-panels">
+            <!-- Step 1 -->
+            <div class="stepper-panel" role="tabpanel" id="panel-step-1" aria-labelledby="tab-step-1">
+              <div class="step-panel-grid">
+                <div class="step-panel-main">
+                  <h3 class="step-panel-title">01. Issue or receive a confidential UTXO on Bitcoin</h3>
+                  <p class="step-panel-desc">
+                    An issuer or sender commits to a Taproot script leaf and reveals the payload in <code>vin[0]</code>. Output values are hidden inside 33-byte secp256k1 Pedersen commitments (<code>C = v·H + r·G</code>) accompanied by a 64-bit Bulletproofs+ range proof and a BIP-340 Schnorr signature under the transaction excess. The recipient recovers the blinding and encrypted 8-byte value directly from ECDH on the chain—no invoice file required.
+                  </p>
+                </div>
+                <div class="step-specs">
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Opcodes</span>
+                    <span class="step-spec-val"><code>T_CETCH (0x21)</code> · <code>T_CXFER_BPP (0x22)</code> · <code>T_CXFER_BOUND (0x39)</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Proof checked</span>
+                    <span class="step-spec-val">Bulletproofs+ range proof + BIP-340 kernel excess signature</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Gas paid in</span>
+                    <span class="step-spec-val">BTC miner fee only (no ETH wallet needed)</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Mainnet anchor</span>
+                    <span class="step-spec-val">TAC genesis reveal <a href="https://mempool.space/tx/e2d10be19c2b73b86e14be99dc237a3d999ba3dfbe6f3e3714590acee2ca481e" target="_blank" rel="noopener noreferrer"><code>e2d10be1…ee2ca481e</code></a> (Block 948,242)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="stepper-panel" role="tabpanel" id="panel-step-2" aria-labelledby="tab-step-2" hidden>
+              <div class="step-panel-grid">
+                <div class="step-panel-main">
+                  <h3 class="step-panel-title">02. Prove Bitcoin state to Ethereum with zero bridge signers</h3>
+                  <p class="step-panel-desc">
+                    <code>BitcoinLightRelay</code> verifies full proof-of-work headers, and the SP1 Bitcoin reflection guest folds Taproot envelopes into reflected roots accepted once buried 24 BTC blocks deep. Users either burn a note on Bitcoin via <code>0x2B</code> (minted once by <code>OP_BRIDGE_MINT</code>, relayer fee deducted from the note) or spend a pool-bound <code>T_CXFER_BOUND</code> note directly on Ethereum via the Fast Lane with no Bitcoin burn transaction.
+                  </p>
+                </div>
+                <div class="step-specs">
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Entry lanes</span>
+                    <span class="step-spec-val"><code>0x2B</code> Bridge Burn → <code>OP_BRIDGE_MINT</code>, or <code>0x39</code> Fast Lane</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Proof checked</span>
+                    <span class="step-spec-val">SP1 <code>BITCOIN_RELAY_VKEY</code> + 24-block PoW depth + IMT proofs</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Gas paid in</span>
+                    <span class="step-spec-val">Zero ETH required (relayer paid in-note via bound <code>FeePayment</code>)</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Mainnet proof</span>
+                    <span class="step-spec-val">Live Fast Lane settle <a href="https://etherscan.io/tx/0x548d52cbae38d8e60c278ec919e6cbe8bdb5a370d36a04fe5ca0e64940fd0c84" target="_blank" rel="noopener noreferrer"><code>0x548d52cb…4940fd0c84</code></a></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="stepper-panel" role="tabpanel" id="panel-step-3" aria-labelledby="tab-step-3" hidden>
+              <div class="step-panel-grid">
+                <div class="step-panel-main">
+                  <h3 class="step-panel-title">03. Trade, borrow cUSD, or farm privately inside ConfidentialPool</h3>
+                  <p class="step-panel-desc">
+                    Inside <code>ConfidentialPool</code>, spending an owned note reveals only a secret-keyed nullifier <code>ν</code>, hiding which note in the depth-32 tree was consumed. In one SP1-proved settlement batch, a holder can swap TAC for <code>cBTC</code> against shared AMM reserves, lock <code>cBTC</code> at ≥150% collateral to mint <code>cUSD</code>, or bond LP shares into <code>FarmManager</code> for <code>wTAC</code> rewards.
+                  </p>
+                </div>
+                <div class="step-specs">
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Pool ops</span>
+                    <span class="step-spec-val"><code>OP_SWAP (6)</code> · <code>OP_SWAP_BLIND (31)</code> · <code>OP_CDP_MINT (15)</code> · <code>OP_FARM_BOND (20)</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Proof checked</span>
+                    <span class="step-spec-val">SP1 settle guest (<code>PROGRAM_VKEY</code>) via immutable Groth16 verifier</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Privacy profile</span>
+                    <span class="step-spec-val">Note amounts &amp; spender identity hidden; pool reserve delta &amp; CDP size public</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Mainnet proof</span>
+                    <span class="step-spec-val">First <code>CdpMinted</code> settle <a href="https://etherscan.io/tx/0xb4a1f32d80ff1cd413d58023811eaafa8aed3388d3fa82741f52f06afa7d4908" target="_blank" rel="noopener noreferrer"><code>0xb4a1f32d…afa7d4908</code></a></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="stepper-panel" role="tabpanel" id="panel-step-4" aria-labelledby="tab-step-4" hidden>
+              <div class="step-panel-grid">
+                <div class="step-panel-main">
+                  <h3 class="step-panel-title">04. Hop to the Tacit Chain for client-proved TAC payments</h3>
+                  <p class="step-panel-desc">
+                    From a wallet (via gasless EIP-2612 <code>sweepWithPermit</code> to a CREATE2 inbox) or from the pool, TAC enters <code>TacitBlocks</code>. Each payment is proved on the sender’s own device using Halo2-KZG with a 1,152-byte <code>ML-KEM-768 + secp256k1</code> hybrid memo. A seated leader aggregates the block in SP1 and lands 1 Groth16 proof on Ethereum; <code>OP_HOP</code> sends TAC straight back into <code>ConfidentialPool</code> with no intermediate address.
+                  </p>
+                </div>
+                <div class="step-specs">
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Rollup ops</span>
+                    <span class="step-spec-val">Payment · <code>OP_HOP (1)</code> · <code>OP_LOCK (2)</code> · <code>OP_MIGRATE (3)</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Proof checked</span>
+                    <span class="step-spec-val">Client Halo2-KZG spend → SP1 RLC pairing → L1 <code>BLOCK_VKEY</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Share yield</span>
+                    <span class="step-spec-val"><code>0.002 TAC</code> / <code>0.1%</code> fees remain in pool, raising <code>(pool+V)/(shares+V)</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Mainnet anchor</span>
+                    <span class="step-spec-val"><code>TacitBlocks</code> <a href="https://etherscan.io/address/0x00000000000a9147ffd8d41d152d730ca5f84e6c" target="_blank" rel="noopener noreferrer"><code>0x00000000000a…4e6c</code></a> (Block 26,366,005)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="stepper-panel" role="tabpanel" id="panel-step-5" aria-labelledby="tab-step-5" hidden>
+              <div class="step-panel-grid">
+                <div class="step-panel-main">
+                  <h3 class="step-panel-title">05. Cross out of Ethereum and re-mint natively on Bitcoin</h3>
+                  <p class="step-panel-desc">
+                    Calling <code>OP_BRIDGE_BURN</code> records a deterministic <code>claim_id</code> inside <code>ConfidentialPool.crossOutCommitment</code>. The <code>sp1-helios</code> Ethereum light-client guest proves finalized Ethereum storage, and the Bitcoin reflection guest verifies that proof recursively—allowing a <code>T_CROSSOUT_MINT</code> (<code>0x65</code>) Taproot envelope to re-mint the exact confidential note on Bitcoin.
+                  </p>
+                </div>
+                <div class="step-specs">
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Bridge ops</span>
+                    <span class="step-spec-val">Pool <code>OP_BRIDGE_BURN (3)</code> → Bitcoin <code>T_CROSSOUT_MINT (0x65)</code></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Proof checked</span>
+                    <span class="step-spec-val"><code>ETH_REFLECTION_VKEY</code> (<code>sp1-helios</code>) verified inside Bitcoin SP1 guest</span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Round-trip tx</span>
+                    <span class="step-spec-val">CrossOut <a href="https://etherscan.io/tx/0xc7bfc7cec938e59c5d256d1c44c2aea5269eb7c237ac018878f21b2a93c29a8f" target="_blank" rel="noopener noreferrer"><code>0xc7bfc7ce…</code></a> → BTC <a href="https://mempool.space/tx/aaa687924435ef64f056aa83beb7fabef4f57087f315655b52c596f83897bcf2" target="_blank" rel="noopener noreferrer"><code>aaa68792…</code></a> → ETH <a href="https://etherscan.io/tx/0x0f0793f61e57a0eb40ef551ef516e9a33ba0f270343abedf4ea014aa006465bb" target="_blank" rel="noopener noreferrer"><code>0x0f0793f6…</code></a></span>
+                  </div>
+                  <div class="step-spec-row">
+                    <span class="step-spec-key">Guarantee</span>
+                    <span class="step-spec-val">Each <code>claim_id</code> mints at most once across the entire pool lineage</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §06: Core Protocol Assets (TAC, cBTC, cUSD, tETH) -->
+    <section id="assets" class="monograph-section" aria-labelledby="heading-assets">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Section 06</span>
+            <span class="section-source-ref">Sources: <a href="https://github.com/src-company/tacit/blob/main/docs/TAC.md" target="_blank" rel="noopener noreferrer">docs/TAC.md</a>, <a href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener noreferrer">DEPLOYMENTS.md</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-assets" class="section-title">Core assets: Bitcoin-born TAC, self-custody cBTC, cUSD &amp; tETH</h2>
+            <p class="section-intro">
+              Every asset inside Tacit is keyed by a canonical 32-byte cross-chain identifier, allowing bridged Bitcoin notes and wrapped Ethereum tokens of the same asset to share one unified pool and AMM curve.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAC Spotlight Banner -->
+        <div class="tac-feature-banner">
+          <div class="tac-banner-left">
+            <div>
+              <div class="tac-token-head">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+                  <circle cx="16" cy="16" r="16" fill="#0a0a0a"/>
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="#f4efe6" stroke-width="2.5"/>
+                  <path d="M17.5 7L13 22.5Q13 25 18 24" fill="none" stroke="#f7931a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 11L21 11" stroke="#f7931a" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="tac-supply-figure">21,000,000 TAC</div>
+                </div>
+              </div>
+            </div>
+            <p class="tac-supply-sub">
+              Etched once on Bitcoin via <code>T_CETCH</code> (block 948,242, 2026-05-07) with a 32-zero-byte <code>mint_authority</code>, no VC or presale, and a disclosed Pedersen opening pinned on IPFS. On Ethereum (<a class="inline-link-inherit" href="https://etherscan.io/address/0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" target="_blank" rel="noopener noreferrer"><code>0xA131…58279</code></a>), TAC is minted solely by <code>ConfidentialPool</code> from proven Bitcoin exits.
+            </p>
+            <div class="tac-banner-links">
+              <a href="https://tacit.finance/verify.html" target="_blank" rel="noopener noreferrer">Verify in browser (verify.html)</a>
+              <a href="https://etherscan.io/address/0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" target="_blank" rel="noopener noreferrer">TAC on Etherscan</a>
+              <a href="https://mempool.space/tx/e2d10be19c2b73b86e14be99dc237a3d999ba3dfbe6f3e3714590acee2ca481e" target="_blank" rel="noopener noreferrer">BTC Genesis Tx</a>
+            </div>
+          </div>
+
+          <div class="tac-uses-grid">
+            <div class="tac-use-item">
+              <span class="tac-use-title">Private payments &amp; share yield</span>
+              <p class="tac-use-desc">Confidential by default on Bitcoin (full graph privacy in Secret Sats) and ~1¢ client-proved sends on the Tacit Chain where retained fees appreciate every share.</p>
+            </div>
+            <div class="tac-use-item">
+              <span class="tac-use-title">Gasless Ethereum execution &amp; proving</span>
+              <p class="tac-use-desc">Immutable <code>TacitGasRelay</code> (<code>0x00000019…Af88d</code>) lets holders pay solver gas in TAC instead of ETH; community GPU provers earn TAC on the prover board.</p>
+            </div>
+            <div class="tac-use-item">
+              <span class="tac-use-title">Zero-interest TacVault borrowing</span>
+              <p class="tac-use-desc">Lock TAC in <code>TacVault</code>s to borrow synthetic dollars (<code>TACD</code>) or ether (<code>TACE</code>) at 0% ongoing interest for a one-time reserve fee.</p>
+            </div>
+            <div class="tac-use-item">
+              <span class="tac-use-title">Tiered exit fees &amp; immutable buybacks</span>
+              <p class="tac-use-desc">Holding <code>100 / 1,000 / 10,000 TAC</code> cuts relayed exit fees from <code>0.30%</code> to <code>0.25% / 0.20% / 0.15%</code>. 10% of relay fee income routes to ownerless <code>TacBuyback</code>; relay TAC fees are never sold.</p>
+            </div>
+            <div class="tac-use-item">
+              <span class="tac-use-title">wTAC LP farming &amp; sequencer seats</span>
+              <p class="tac-use-desc"><code>WrappedTac</code> (<code>wTAC</code>, 1:1 ERC-20) streams farm rewards in <code>FarmManager</code>; locking <code>1,000 TAC</code> in <code>TacitSeats</code> claims a rollup block-landing seat.</p>
+            </div>
+            <div class="tac-use-item">
+              <span class="tac-use-title">Private ZK-tier &amp; ERC-20 governance</span>
+              <p class="tac-use-desc">Holders oversee governed periphery via snapshot votes—proving a ZK balance tier privately from Bitcoin or Tacit Chain notes, or signing exact ERC-20 weight on Ethereum.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Assets Grid: cBTC, cUSD, tETH -->
+        <div class="secondary-assets-grid">
+          <article class="asset-column">
+            <div class="asset-col-head">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="16" fill="#0a0a0a"/>
+                <circle cx="16" cy="16" r="13" fill="none" stroke="#f4efe6" stroke-width="2.5" stroke-dasharray="2.4 1.4"/>
+                <g fill="none" stroke="#f7931a" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16.4 8 L12.9 23 C 18.6 24 21 21.5 21 18.7 C 21 16 17.6 15.2 14.7 15.6" stroke-width="2.8"/>
+                  <path d="M11.9 13.2 L18.4 11.5" stroke-width="2.4"/>
+                </g>
+              </svg>
+              <div>
+                <h3 class="asset-symbol">cBTC (tacBTC)</h3>
+                <span class="asset-role">Self-custody locked Bitcoin</span>
+              </div>
+            </div>
+            <p class="asset-body">
+              Minted 1:1 in <code>ConfidentialPool</code> via <code>OP_CBTC_MINT</code> against real BTC locked on Bitcoin with <code>T_CBTC_LOCK</code> (<code>0x66</code>). The locker retains the Bitcoin key; ≥1.5× <code>wstETH</code> escrow on Ethereum slashes to the insurance reserve if a lock is spent without <code>T_CBTC_REDEEM</code> (<code>0x67</code>).
+            </p>
+            <div class="asset-meta-line">
+              ERC-20: <a href="https://etherscan.io/address/0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696" target="_blank" rel="noopener noreferrer">0xdf1d9914…90D696</a> · Asset ID 0x62a20d98…
+            </div>
+          </article>
+
+          <article class="asset-column">
+            <div class="asset-col-head">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="16" fill="#0a0a0a"/>
+                <circle cx="16" cy="16" r="13" fill="none" stroke="#f4efe6" stroke-width="2.5" stroke-dasharray="2.4 1.4"/>
+                <path d="M16.5 7 L15.5 25" stroke="#16a34a" stroke-width="2.7" stroke-linecap="round"/>
+                <path d="M18.9 13 C 18.9 10.3 13.1 10.3 13.1 13.2 C 13.1 15.5 18.9 16.4 18.9 19.4 C 18.9 22.3 13.1 22.3 13.1 19.6" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <h3 class="asset-symbol">cUSD (tacUSD)</h3>
+                <span class="asset-role">Confidential CDP dollar debt</span>
+              </div>
+            </div>
+            <p class="asset-body">
+              Overcollateralized USD stablecoin minted inside <code>ConfidentialPool</code> against locked <code>cBTC</code> notes (<code>OP_CDP_MINT</code>). Requires <strong>150%</strong> collateralization to mint and becomes liquidatable below <strong>130%</strong> via <code>CollateralEngine</code>; the borrower’s identity stays unlinkable to the position leaf.
+            </p>
+            <div class="asset-meta-line">
+              ERC-20: <a href="https://etherscan.io/address/0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564" target="_blank" rel="noopener noreferrer">0x23cACFFA…1564</a> · Asset ID 0x8f4490dd…
+            </div>
+          </article>
+
+          <article class="asset-column">
+            <div class="asset-col-head">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="16" fill="#0a0a0a"/>
+                <circle cx="16" cy="16" r="13" fill="none" stroke="#f4efe6" stroke-width="2.5"/>
+                <path d="M17.5 7L13 22.5Q13 25 18 24" fill="none" stroke="#627eea" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 11L21 11" stroke="#627eea" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M14.8 17L19 17" stroke="#627eea" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h3 class="asset-symbol">tETH / cETH</h3>
+                <span class="asset-role">Unified cross-chain Ether note</span>
+              </div>
+            </div>
+            <p class="asset-body">
+              One shared asset ID (<code>0x3cba71e1…03126f34</code>, <code>unitScale = 1e10</code>) named by chain context: <code>cETH</code> when wrapping native ETH into <code>ConfidentialPool</code>, and <code>tETH</code> when that identical note crosses to Bitcoin to trade in the Bitcoin-native <code>tETH/TAC</code> AMM pool—with no extra ERC-20 wrapper.
+            </p>
+            <div class="asset-meta-line">
+              Native ETH wrap · Shared link ID 0x3cba71e1…03126f34
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- §07: Side-by-Side Public vs. Private Matrix + Honest Limitations -->
+    <section id="privacy-trust" class="monograph-section monograph-section-alt" aria-labelledby="heading-privacy">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Section 07</span>
+            <span class="section-source-ref">Sources: <a href="https://github.com/src-company/tacit/blob/main/SPEC.md#7-contracts-roles-and-governance" target="_blank" rel="noopener noreferrer">SPEC.md §7, §10, §11</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-privacy" class="section-title">What is private, what remains public, and where trust boundaries sit</h2>
+            <p class="section-intro">
+              Tacit states its exact visibility envelope and interim V1 trade-offs rather than claiming blanket anonymity. Privacy deepens inside the pools and rollup; boundaries and aggregate reserves remain auditable on-chain.
+            </p>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Matrix -->
+        <div class="privacy-matrix">
+          <div class="matrix-col matrix-col-private">
+            <div class="matrix-col-header">
+              <h3 class="matrix-col-title">Cryptographically Hidden</h3>
+              <span class="matrix-badge-private">HIDDEN BY COMMITMENT / ZK</span>
+            </div>
+            <ul class="matrix-list">
+              <li>
+                <span class="matrix-item-head">Note amounts on Bitcoin &amp; Ethereum</span>
+                <span class="matrix-item-desc">Concealed unconditionally inside secp256k1 Pedersen commitments (<code>C = v·H + r·G</code>) on L1/Pool and Poseidon/BabyJubJub leaves in shielded pools.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">ConfidentialPool spend graph (owned notes)</span>
+                <span class="matrix-item-desc">Nullifiers derive from the secret nullifier key <code>nk</code>, hiding which note in the depth-32 tree a transfer, swap, LP position, or CDP consumed.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Tacit Chain &amp; Secret Sats internal graphs</span>
+                <span class="matrix-item-desc">Sender, recipient, note linkage, and share balances are completely unlinked inside <code>TacitBlocks</code> (with <code>ML-KEM-768</code> hybrid memos) and Bitcoin’s <code>0x6C/0x6D</code> Halo2 pool.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Prover-blind batch order sizes</span>
+                <span class="matrix-item-desc"><code>OP_SWAP_BLIND</code> and Bitcoin’s <code>T_SWAP_BATCH</code> prove uniform batch clearing in Groth16, hiding per-trader sizes from both the chain and the SP1 prover (seen only by the batcher).</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Stealth recipients, CDP owners &amp; ZK voters</span>
+                <span class="matrix-item-desc">One-time ECDH stealth claims hide payees; CDP leaves unlink the borrower from the collateral; Bitcoin/Rollup governance ballots prove a balance tier without revealing exact TAC held.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="matrix-col matrix-col-public">
+            <div class="matrix-col-header">
+              <h3 class="matrix-col-title">Publicly Observable on Chain</h3>
+              <span class="matrix-badge-public">VISIBLE ON L1 / PROVER WITNESS</span>
+            </div>
+            <ul class="matrix-list">
+              <li>
+                <span class="matrix-item-head">Bitcoin UTXO graph &amp; V1 asset IDs</span>
+                <span class="matrix-item-desc">Outside the Halo2 shielded pool, Taproot P2TR addresses, transaction inputs/outputs, 32-byte <code>asset_id</code> tags, and explicit supply burns (<code>T_BURN</code>) are public on Bitcoin.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">L1 wrap/deposit &amp; unwrap/exit boundaries</span>
+                <span class="matrix-item-desc">Depositing or withdrawing public ETH/ERC-20s on <code>ConfidentialPool</code>, <code>TacitBlocks</code> (deposits, exits, hops, note counts), or <code>TacitEvmPool</code> exposes the boundary address and amount.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Aggregate AMM reserves &amp; public swaps</span>
+                <span class="matrix-item-desc">Per-pool reserves in <code>ConfidentialPool.pools(poolId)</code>, net reserve deltas per settled batch, public ERC-20 balances, and synchronous <code>TacitPublicAmm</code> trades are public.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Individual CDP collateral &amp; debt figures</span>
+                <span class="matrix-item-desc">While the borrower’s identity is hidden, a CDP’s locked <code>cBTC</code> and minted <code>cUSD</code> amounts are public so <code>CollateralEngine</code> and liquidators can price solvency on-chain.</span>
+              </li>
+              <li>
+                <span class="matrix-item-head">Delegated SP1 prover witness (unless local)</span>
+                <span class="matrix-item-desc">When delegating pool proving to a relayer instead of proving locally, the prover sees the batch witness (never spending keys, and cannot alter payouts or fees). Tacit Chain &amp; EVM Pool prove on-device.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Honest Limitations & Trust Boundaries -->
+        <h3 class="trust-subheading">Honest V1 limitations, governance bounds &amp; Bitcoin covenant roadmap</h3>
+        <div class="limitations-grid">
+          <div class="limit-cell">
+            <span class="limit-kicker">BOUNDARY 01 · IMMUTABLE CORE VS. GOVERNED PERIPHERY</span>
+            <h4 class="limit-title">2-of-5 ops multisig on CollateralEngine &amp; FarmManager only</h4>
+            <p class="limit-body">
+              <code>ConfidentialPool</code>, <code>ConfidentialRouter</code>, <code>TacitBlocks</code>, <code>TacitSeats</code>, <code>TacitGasRelay</code>, <code>TacBuyback</code>, and all SP1 verifying keys are 100% immutable. Periphery policy (<code>CollateralEngine</code> <a href="https://etherscan.io/address/0x000000003f608BDdF0ca45934003ffb9DbDF70DB" target="_blank" rel="noopener noreferrer"><code>0x0000…70DB</code></a>, <code>FarmManager</code>, <code>TacVault</code>) is governed by a 2-of-5 ops multisig (<a href="https://etherscan.io/address/0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2" target="_blank" rel="noopener noreferrer"><code>0x006C…49F2</code></a>, 1-hour delay; 5-of-5 immediate, per <code>SPEC.md</code> §7.2) within hard on-chain caps: 6-hour borrower grace notice on oracle/ratio tightening, ≥3-day minimum cBTC escrow window, and 7-day farm reweight notice. Protocol upgrades deploy a successor via one-shot <code>createNextGen</code> while every V1 exit remains open forever.
+            </p>
+          </div>
+
+          <div class="limit-cell">
+            <span class="limit-kicker">BOUNDARY 02 · ECONOMIC CBTC CUSTODY UNTIL COVENANTS</span>
+            <h4 class="limit-title">1.5× wstETH slashable escrow &amp; reserved V2 covenant opcodes</h4>
+            <p class="limit-body">
+              Because Bitcoin Script cannot yet restrict where an unspent output travels, <code>cBTC</code> custody in V1 is economic rather than covenant-enforced: lockers hold their own BTC key backed by ≥1.5× <code>wstETH</code> escrow sized by <code>WstEthUsdFeed</code> and BTC/USD oracles. Tacit reserves pool opcode <code>OP_COVENANT_MINT (5)</code> and Bitcoin bytes <code>0x48–0x4F</code>, <code>0x57–0x5E</code> so once Bitcoin activates covenants (<code>CTV</code>, <code>OP_CAT</code>, <code>OP_CSFS</code>, or <code>OP_VAULT</code>), V2 vaults enforce redemption directly on L1 with zero escrow.
+            </p>
+          </div>
+
+          <div class="limit-cell">
+            <span class="limit-kicker">BOUNDARY 03 · LATENCY, REORG SAFETY &amp; WITNESS WEIGHT</span>
+            <h4 class="limit-title">24-confirmation reflection window &amp; settlement sizing</h4>
+            <p class="limit-body">
+              Canonical BTC → ETH reflection waits for <strong>24 Bitcoin confirmations</strong> (~4 hours) and intentionally halts rather than rewrites state on a Bitcoin reorg deeper than 24 blocks; users needing instant cross-chain swaps use adaptor-locked fast-bridge LPs (<code>docs/FAST-BRIDGE.md</code>). On Bitcoin L1, Bulletproofs+ and Halo2 envelopes carry multi-kilobyte witness data, making Bitcoin ideal for issuance and settlement while frequent DeFi and ~1¢ payments live in the pool and Tacit Chain.
+            </p>
+          </div>
+
+          <div class="limit-cell">
+            <span class="limit-kicker">BOUNDARY 04 · CRYPTOGRAPHIC &amp; LIVENESS ASSUMPTIONS</span>
+            <h4 class="limit-title">Soundness, sync committees &amp; untrusted relayers</h4>
+            <p class="limit-body">
+              Security rests on Bitcoin PoW, Ethereum consensus, <code>sp1-helios</code> sync-committee finality (for ETH → BTC proofs), SP1 + Groth16 soundness, and 1-of-N honest ceremony contributors for <code>amm_swap_batch</code> (5,018+ contributions) and <code>TacitEvmPool</code> (176 contributions). Relayers, indexers, and IPFS gateways are never trusted for safety: if all hosted provers go offline, cross-chain reflection pauses cleanly while Ethereum exits remain self-provable from chain data alone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §08: Expandable Mainnet Contract & Verifying Key Directory -->
+    <section id="contracts" class="monograph-section" aria-labelledby="heading-contracts">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-index">
+            <span class="section-num">Section 08</span>
+            <span class="section-source-ref">Sources: <a href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener noreferrer">DEPLOYMENTS.md</a>, <a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a></span>
+          </div>
+          <div class="section-head-body">
+            <h2 id="heading-contracts" class="section-title">Production Ethereum mainnet contracts &amp; pinned verifying keys</h2>
+            <p class="section-intro">
+              Canonical V1 deployment registry (<code>chainId 1</code>, live since block <code>25,998,736</code> on 2026-09-18). Reviewed across three security audits—Fable 5.1 pre-deploy checkpoint, external automated review, and a 24-agent Pashov <code>solidity-auditor</code> v4 + zkVM guest review—backed by a 250,000 TAC bug bounty.
+            </p>
+          </div>
+        </div>
+
+        <div class="directory-controls" role="toolbar" aria-label="Filter mainnet contract directory">
+          <div class="filter-group">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All contracts (19)</button>
+            <button type="button" class="filter-btn" data-filter="core" aria-pressed="false">Core pool &amp; bridge</button>
+            <button type="button" class="filter-btn" data-filter="tokens" aria-pressed="false">Tokens &amp; vaults</button>
+            <button type="button" class="filter-btn" data-filter="rollup" aria-pressed="false">Tacit Chain &amp; EVM Pool</button>
+            <button type="button" class="filter-btn" data-filter="periphery" aria-pressed="false">Periphery &amp; governance</button>
+          </div>
+          <span class="plate-hint">All addresses link directly to verified Etherscan contracts</span>
+        </div>
+
+        <div class="comparison-wrap">
+          <table class="swiss-table">
+            <thead>
+              <tr>
+                <th scope="col">Contract / Asset</th>
+                <th scope="col">Mainnet Address</th>
+                <th scope="col">Mutability &amp; Trust Profile</th>
+                <th scope="col">Normative Role</th>
+              </tr>
+            </thead>
+            <tbody id="contract-table-body">
+              <tr class="contract-row" data-category="core">
+                <td><strong>ConfidentialPool</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" target="_blank" rel="noopener noreferrer">0x000000000Ed1eabD231Be41d93b719056F7febFC</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000000Ed1eabD231Be41d93b719056F7febFC">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Depth-32 note/lock/CDP trees, SP1 <code>settle</code>, shared AMM reserves, reflection state</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>ConfidentialRouter</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000005dA3E3B73726af3c774Deeb9472D4992" target="_blank" rel="noopener noreferrer">0x000000005dA3E3B73726af3c774Deeb9472D4992</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000005dA3E3B73726af3c774Deeb9472D4992">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Single-call Permit2 swaps, LP zaps, and shielded farm entry</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>TacitPublicAmm</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000000E36C7EC997CC59DCda9E03673B448119" target="_blank" rel="noopener noreferrer">0x00000000E36C7EC997CC59DCda9E03673B448119</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000000E36C7EC997CC59DCda9E03673B448119">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Zero-proof synchronous public swaps &amp; LP shares on <code>ConfidentialPool</code> reserves</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>TacitRelayer</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000009C28617AC88B52Eae5EFaAcdD4aC34c3" target="_blank" rel="noopener noreferrer">0x000000009C28617AC88B52Eae5EFaAcdD4aC34c3</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000009C28617AC88B52Eae5EFaAcdD4aC34c3">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Gasless settlement relay; fee bound inside kernel/sigma proof</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>BitcoinLightRelay</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x20A6ddc2C6E620c6248B5A34E85996516FDd19D0" target="_blank" rel="noopener noreferrer">0x20A6ddc2C6E620c6248B5A34E85996516FDd19D0</a>
+                    <button type="button" class="copy-btn" data-copy="0x20A6ddc2C6E620c6248B5A34E85996516FDd19D0">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Permissionless PoW</span></td>
+                <td>Heaviest-work full-PoW Bitcoin header chain feeding BTC → ETH reflection</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>BtcCallExecutor</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000000Df8263Ac5810C53B31AaE20ee53C247f" target="_blank" rel="noopener noreferrer">0x00000000Df8263Ac5810C53B31AaE20ee53C247f</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000000Df8263Ac5810C53B31AaE20ee53C247f">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Executes reflected BIP-340 <code>T_BTC_CALL</code> messages on Ethereum</td>
+              </tr>
+              <tr class="contract-row" data-category="core">
+                <td><strong>EthCallOutbox</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000000a26a6E291972666a9687741dBa11Af46" target="_blank" rel="noopener noreferrer">0x00000000a26a6E291972666a9687741dBa11Af46</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000000a26a6E291972666a9687741dBa11Af46">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Ethereum → Bitcoin message outbox pinned in the Bitcoin reflection guest</td>
+              </tr>
+              <tr class="contract-row" data-category="tokens">
+                <td><strong>TAC (Canonical ERC-20)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" target="_blank" rel="noopener noreferrer">0xA1313eb9f3A445606D9583bcAc3ebeB56a858279</a>
+                    <button type="button" class="copy-btn" data-copy="0xA1313eb9f3A445606D9583bcAc3ebeB56a858279">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Pool-minted only</span></td>
+                <td>21M fixed Bitcoin-etched native token; minted solely from proven BTC exits</td>
+              </tr>
+              <tr class="contract-row" data-category="tokens">
+                <td><strong>tacBTC (cBTC)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696" target="_blank" rel="noopener noreferrer">0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696</a>
+                    <button type="button" class="copy-btn" data-copy="0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Pool-minted only</span></td>
+                <td>Fungible BTC backed 1:1 by reflected self-custody <code>T_CBTC_LOCK</code>s + 1.5× wstETH</td>
+              </tr>
+              <tr class="contract-row" data-category="tokens">
+                <td><strong>tacUSD (cUSD)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564" target="_blank" rel="noopener noreferrer">0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564</a>
+                    <button type="button" class="copy-btn" data-copy="0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Pool-minted only</span></td>
+                <td>CDP dollar debt minted against <code>cBTC</code> collateral (150% mint / 130% liq)</td>
+              </tr>
+              <tr class="contract-row" data-category="tokens">
+                <td><strong>WrappedTac (wTAC)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x2018139a8FDd3666855BE3315C7683b4D6aB7AEf" target="_blank" rel="noopener noreferrer">0x2018139a8FDd3666855BE3315C7683b4D6aB7AEf</a>
+                    <button type="button" class="copy-btn" data-copy="0x2018139a8FDd3666855BE3315C7683b4D6aB7AEf">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable 1:1</span></td>
+                <td>1:1 ERC-20 TAC wrapper escrowed by <code>FarmManager</code> for LP rewards</td>
+              </tr>
+              <tr class="contract-row" data-category="tokens">
+                <td><strong>TacVault (TACD &amp; TACE)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000087ac9ed3E1Bd443E00FBe18B4EdcAEeb1F" target="_blank" rel="noopener noreferrer">0x00000087ac9ed3E1Bd443E00FBe18B4EdcAEeb1F</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000087ac9ed3E1Bd443E00FBe18B4EdcAEeb1F">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-tradeoff">Bounded gov</span></td>
+                <td>0%-interest TAC lending vaults (Ether vault: <a href="https://etherscan.io/address/0x00000047bFC8cF504967049D9Cf9E1FD9651ED80" target="_blank" rel="noopener noreferrer"><code>0x00000047…ED80</code></a>)</td>
+              </tr>
+              <tr class="contract-row" data-category="rollup">
+                <td><strong>TacitBlocks</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000000000a9147ffd8d41d152d730ca5f84e6c" target="_blank" rel="noopener noreferrer">0x00000000000a9147ffd8d41d152d730ca5f84e6c</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000000000a9147ffd8d41d152d730ca5f84e6c">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Tacit Chain validity rollup landing contract, TAC custody &amp; forced queue</td>
+              </tr>
+              <tr class="contract-row" data-category="rollup">
+                <td><strong>TacitSeats</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x00000000001f703eae70de3b528213e4802790fb" target="_blank" rel="noopener noreferrer">0x00000000001f703eae70de3b528213e4802790fb</a>
+                    <button type="button" class="copy-btn" data-copy="0x00000000001f703eae70de3b528213e4802790fb">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>1,000 TAC sequencer seat bonds &amp; <code>prevrandao</code> 50-block slot selection</td>
+              </tr>
+              <tr class="contract-row" data-category="rollup">
+                <td><strong>TacitGasRelay</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000197E8f0B64463B2010e568fF42090Af88d" target="_blank" rel="noopener noreferrer">0x000000197E8f0B64463B2010e568fF42090Af88d</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000197E8f0B64463B2010e568fF42090Af88d">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Signed solver orders paying Ethereum swap/wrap gas in TAC or spent token</td>
+              </tr>
+              <tr class="contract-row" data-category="rollup">
+                <td><strong>TacitEvmPool</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9" target="_blank" rel="noopener noreferrer">0x000000c2A20657CE25f2Ba99737933D031AFBEE9</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000c2A20657CE25f2Ba99737933D031AFBEE9">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-pass">Immutable</span></td>
+                <td>Browser-proved Groth16 private ETH/ERC-20 pool (also Base, Robinhood, MegaETH, Fraxtal)</td>
+              </tr>
+              <tr class="contract-row" data-category="periphery">
+                <td><strong>CollateralEngine</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000000003f608BDdF0ca45934003ffb9DbDF70DB" target="_blank" rel="noopener noreferrer">0x000000003f608BDdF0ca45934003ffb9DbDF70DB</a>
+                    <button type="button" class="copy-btn" data-copy="0x000000003f608BDdF0ca45934003ffb9DbDF70DB">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-tradeoff">2-of-5 + bounds</span></td>
+                <td>Prices cUSD CDPs &amp; 1.5× wstETH cBTC escrow (Helper: <a href="https://etherscan.io/address/0x000000008eCD09f922C9FbbDD9ACA5aE8F0beBfA" target="_blank" rel="noopener noreferrer"><code>0x0000…eBfA</code></a>)</td>
+              </tr>
+              <tr class="contract-row" data-category="periphery">
+                <td><strong>FarmManager &amp; TacBuyback</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x000031C47Cb61faB1CE2790a69625FABB71EDE24" target="_blank" rel="noopener noreferrer">0x000031C47Cb61faB1CE2790a69625FABB71EDE24</a>
+                    <button type="button" class="copy-btn" data-copy="0x000031C47Cb61faB1CE2790a69625FABB71EDE24">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-tradeoff">Bounded / Ownerless</span></td>
+                <td>LP farm controller (Buyback: immutable <a href="https://etherscan.io/address/0x6919cbEf0e70AFFA02Ae02c86c532A137154f250" target="_blank" rel="noopener noreferrer"><code>0x6919cbEf…f250</code></a>)</td>
+              </tr>
+              <tr class="contract-row" data-category="periphery">
+                <td><strong>Ops Multisig (Reserve &amp; Steward)</strong></td>
+                <td>
+                  <div class="addr-cell">
+                    <a href="https://etherscan.io/address/0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2" target="_blank" rel="noopener noreferrer">0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2</a>
+                    <button type="button" class="copy-btn" data-copy="0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2">Copy</button>
+                  </div>
+                </td>
+                <td><span class="tag-tradeoff">2-of-5 (1h delay)</span></td>
+                <td>Protocol reserve, bounded periphery admin, and one-shot <code>createNextGen</code> steward</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Expandable Drawer 1: Pinned SP1 Verifying Keys -->
+        <details class="monograph-drawer">
+          <summary>
+            <span>Pinned SP1 Groth16 Verifier, Guest Program VKeys &amp; Ceremony Anchors</span>
+            <span class="drawer-indicator">Expand registry</span>
+          </summary>
+          <div class="drawer-content">
+            <div class="comparison-wrap">
+              <table class="swiss-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Verification Anchor</th>
+                    <th scope="col">Pinned On-Chain Value / Hash</th>
+                    <th scope="col">Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SP1 Verifier (Groth16 leaf)</strong></td>
+                    <td><a href="https://etherscan.io/address/0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2" target="_blank" rel="noopener noreferrer"><code>0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2</code></a></td>
+                    <td>Immutable Groth16 verifier shared by <code>ConfidentialPool</code> &amp; <code>TacitBlocks</code> (not an upgradeable gateway)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Settle Guest (<code>PROGRAM_VKEY</code>)</strong></td>
+                    <td><code>0x006cd47fd23937a6d247696cace28c22d2c6a8280447e6ac45a3571de232d6e3</code></td>
+                    <td>Proves <code>ConfidentialPool.settle</code> batches (up to 256 ops)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>BTC Reflection (<code>BITCOIN_RELAY_VKEY</code>)</strong></td>
+                    <td><code>0x00bb158ba04f18a100f998af0e3b074b5368771f22b8b6e4fd1d66823a074bc5</code></td>
+                    <td>Folds PoW Bitcoin blocks &amp; Taproot envelopes into reflected IMTs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ETH Reflection (<code>ETH_REFLECTION_VKEY</code>)</strong></td>
+                    <td><code>0x00ca817124b59c05eb6f2731d48a6d7145dc4aff06510e0ba710a7312f6aea72</code></td>
+                    <td><code>sp1-helios</code> sync-committee proof verified recursively inside BTC guest</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tacit Chain (<code>BLOCK_VKEY</code> / <code>SPEND_VK</code>)</strong></td>
+                    <td><code>0x00610fb0fa1b5d800e548c3cdcdf98ceb4288828be1cec1fb81e39004bad6ed6</code></td>
+                    <td>SP1 block aggregator wrapping Halo2 spend relation <code>0xc85febd5…69bdfe4</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Blind Batch &amp; EVM Pool Ceremonies</strong></td>
+                    <td><code>batch_vk.bin</code> SHA-256 <code>31fd05cc…bbc7c</code> · EVM Pool vk <code>43d11e6e…5757</code></td>
+                    <td>Hermez <code>pot18</code> + 5,018-contributor AMM beacon (#951,267) &amp; 176-contributor EVM beacon (#968,840)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Expandable Drawer 2: Self-Verification Commands -->
+        <details class="monograph-drawer">
+          <summary>
+            <span>Verify Live Deployment &amp; Pool Reserves Locally (No Server Trusted)</span>
+            <span class="drawer-indicator">Expand commands</span>
+          </summary>
+          <div class="drawer-content">
+            <div class="formula-strip">
+              <div><span class="f-comment"># 1. Verify live contracts, vkeys, and 21M TAC supply against GitHub source</span></div>
+              <div>git clone https://github.com/src-company/tacit.git &amp;&amp; cd tacit &amp;&amp; node tools/verify-live.mjs</div>
+              <div>&nbsp;</div>
+              <div><span class="f-comment"># 2. Query shared AMM pool reserves directly via Foundry cast</span></div>
+              <div>cast call 0x000000000Ed1eabD231Be41d93b719056F7febFC "pools(bytes32)(bool,bytes32,bytes32,uint256,uint256,uint32,uint256)" $POOL_ID</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Primary Normative Sources & Bounty Attribution Footer -->
+  <footer id="sources" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-colophon">
+        <h2 class="footer-title">Normative Attribution &amp; Open-Source Colophon</h2>
+        <p class="footer-note">
+          Every protocol claim, opcode byte, cryptographic generator, and contract address on this page is cross-checked directly against Tacit’s primary V1 specification and deployment manifests—never secondary summaries.
+        </p>
+        <div class="bounty-attribution-box">
+          <span class="source-desc">Built as a standalone, open-source MIT static monograph for:</span>
+          <a href="https://poidh.xyz/base/bounty/1578" target="_blank" rel="noopener noreferrer">poidh.xyz Base Bounty #1578 — Build the Definitive One-Page Tacit Explainer</a>
+        </div>
+      </div>
+
+      <div>
+        <ul class="sources-list" aria-label="Primary normative Tacit documentation links">
+          <li>
+            <a href="https://tacit.finance" target="_blank" rel="noopener noreferrer">tacit.finance — Production Dapp</a>
+            <span class="source-desc">Static self-custodial web client for Bitcoin, ConfidentialPool &amp; Tacit Chain</span>
+          </li>
+          <li>
+            <a href="https://tacit.finance/verify.html" target="_blank" rel="noopener noreferrer">tacit.finance/verify.html — Supply Verifier</a>
+            <span class="source-desc">In-browser verification of the 21,000,000 TAC Bitcoin etch, IPFS opening &amp; ERC-20</span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener noreferrer">github.com/src-company/tacit</a>
+            <span class="source-desc">Canonical open-source repository (dapp, Solidity contracts, SP1 guests, indexer)</span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md — Normative V1 Protocol Spec</a>
+            <span class="source-desc">Curves, Pedersen/BP+ rules, Taproot opcodes, ConfidentialPool &amp; Reflection</span>
+          </li>
+          <li>
+            <a href="https://tacit.finance/tacit-v1" target="_blank" rel="noopener noreferrer">Tacit V1 Whitepaper (z0r0z, 2026)</a>
+            <span class="source-desc">Design rationale &amp; source (<a class="inline-source-link" href="https://github.com/src-company/tacit/blob/main/whitepaper/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">whitepaper/WHITEPAPER.md</a>)</span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener noreferrer">docs/DEPLOYMENTS.md — Mainnet Registry</a>
+            <span class="source-desc">CreateX addresses, SP1 program vkeys, Bitcoin genesis &amp; round-trip proof txs</span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit/blob/main/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener noreferrer">docs/TACIT-BLOCKS.md — Tacit Chain Spec</a>
+            <span class="source-desc">Halo2 spend relation, SP1 block proof, ML-KEM-768 memos &amp; share accounting</span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit/blob/main/docs/TAC.md" target="_blank" rel="noopener noreferrer">docs/TAC.md &amp; docs/AMM.md</a>
+            <span class="source-desc">TAC economics, governance, and <a class="inline-source-link" href="https://github.com/src-company/tacit/blob/main/docs/AMM.md" target="_blank" rel="noopener noreferrer">shared public/private AMM curves</a></span>
+          </li>
+          <li>
+            <a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md — Audits &amp; 250k TAC Bounty</a>
+            <span class="source-desc">Production security scope, Fable 5.1 &amp; Pashov v4 audit links, disclosure policy</span>
+          </li>
+          <li>
+            <a href="https://tacit.finance/secret-sats" target="_blank" rel="noopener noreferrer">Secret Sats Companion Paper</a>
+            <span class="source-desc">Client-proved Bitcoin-native Halo2 shielded pool &amp; cross-curve boundary design</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
